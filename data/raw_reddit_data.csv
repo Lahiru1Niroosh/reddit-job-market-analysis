@@ -1,0 +1,1214 @@
+title,text,ups,created
+"Weekly Entering &amp; Transitioning - Thread 02 Mar, 2026 - 09 Mar, 2026"," 
+
+Welcome to this week's entering &amp; transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&amp;restrict_sr=1&amp;sort=new).",2,1772427699.0
+Advice on modeling pipeline and modeling methodology,"I am doing a project for credit risk using Python.
+
+I'd love a sanity check on my pipeline and some opinions on gaps or mistakes or anything which might improve my current modeling pipeline.
+
+Also would be grateful if you can score my current pipeline out of 100% as per your assessment :)
+
+**My current pipeline**
+
+1. Import data
+2. Missing value analysis : bucketed by % missing (0–10%, 10–20%, ..., 90–100%)
+3. Zero-variance feature removal
+4. Sentinel value handling (  -1 to Nan for categoricals)
+5. Leakage variable removal (business logic)
+6. Target variable construction
+7. Feature engineering
+8. Correlation analysis (numeric + categorical) , drop one from each correlated pair
+9. Feature-target correlation check , drop leaky features
+10. Split dataset into Train / test / out-of-time (OOT)
+11. WoE encoding for logistic regression
+12. VIF on WoE features to drop features with VIF &gt; 5
+13. Drop any remaining protected variables (e.g. Gender)
+14. Train logistic regression and perform cross-validation
+15. Train XGBoost on raw features and perform cross-validation
+16. Evaluation: AUC, Gini, feature importance, top feature distributions vs target, SHAP values
+17. Calibrated the model raw probability with observed values using Platt scaling
+18. Plot calibration curves
+19. For calibrated model calculate brier score and perform Hosmer–Lemeshow (HL) test
+20. Hyperparameter tuning with Optuna
+21. Compare XGBoost baseline vs tuned
+22. calibrated tuned model
+23. Export models for deployment
+24. Turn notebook into script, expose saved model using fastapi, package app using docker for inference. Test api using one observation from out-of-time sample to produce model output.
+
+Improvements I'm already planning to add
+
+* Outlier analysis
+* Deeper EDA on features
+* Missingness pattern analysis: MCAR / MAR / MNAR
+* Multiple imputation (MICE) for variables with &lt;20% missingness, since current hyperparameter tuning did not improve my model
+* KS statistic to measure score separation
+* PSI (Population Stability Index) between training and OOT sample to check for representativeness of features",40,1773160061.0
+Error when generating predicted probabilities for lasso logistic regression,"I'm getting an error generate predicted probabilities in my evaluation data for my lasso logistic regression model in Snowflake Python:
+
+**SnowparkSQLException**: (1304): 01c2f0d7-0111-da7b-37a1-0701433a35fb: 090213 (42601): Signature column count (935) exceeds maximum allowable number of columns (500).
+
+Apparently my data has too many features (934 + target). I've thought about splitting my evaluation data features into two smaller tables (columns 1-500 and columns 501-935), generating predictions separately, then combining the tables together. However Python's prediction function didn't like that - column headers have to match the training data used to fit model.
+
+Are there any easy workarounds of the 500 column limit?
+
+Cross-posted in the snowflake subreddit since there may be a simple coding solution.
+
+",6,1773179083.0
+"I've just open-sourced MessyData, a synthetic dirty data generator. It lets you programmatically generate data with anomalies and data quality issues.","Tired of always using the Titanic or house price prediction datasets to demo your use cases?
+
+I've just released a Python package that helps you generate realistic messy data that actually simulates reality. 
+
+The data can include missing values, duplicate records, anomalies, invalid categories, etc.
+
+You can even set up a cron job to generate data programmatically every day so you can mimic a real data pipeline.
+
+It also ships with a Claude SKILL so your agents know how to work with the library and generate the data for you.
+
+GitHub repo: [https://github.com/sodadata/messydata](https://github.com/sodadata/messydata)",112,1773079279.0
+"CompTIA: Tech Employment Increased by 60,000 Last Month, and the Hiring Signals Are Interesting",,64,1773075406.0
+Learning Resources/Bootcamps for MLE,"Before anyone hits me with ""bootcamps have been dead for years"", I know. I'm already a data scientist with a MSc in Math; the issue I've run into is that I don't feel I am adequate with the ""full stack"" or ""engineering"" components that are nearly mandatory for modern data scientists.
+
+I'm just hoping to get some recommendations on learning paths for MLOps: CI/CD pipelines, Airflow, MLFlow, Docker, Kubernetes, AWS, etc. The goal is basically the get myself up to speed on the basics, at least to the point where I can get by and learn more advanced/niche topics on the fly as needed. I've been looking at something like [this datacamp course](https://www.datacamp.com/tracks/machine-learning-engineer?utm_cid=23427789795&amp;utm_aid=191337070316&amp;utm_campaign=220808_1-ps-dscia~dsa-gen~python_2-b2c_3-nam_4-prc_5-na_6-na_7-le_8-pdsh-go_9-nb-e_10-na_11-na&amp;utm_loc=9189172-&amp;utm_mtd=-c&amp;utm_kw=&amp;utm_source=google&amp;utm_medium=paid_search&amp;utm_content=ps-dscia~nam-en~dsa~generic~tracks-python&amp;gad_source=1&amp;gad_campaignid=23427789795&amp;gbraid=0AAAAADQ9WsEiDvZYXHXFe3SFVhmg5gDHP&amp;gclid=Cj0KCQjw37nNBhDkARIsAEBGI8P0_-QJLNOC7KBbfccfl1IxIzrdEpoP_Ncp6WcaNLoKfuU5Ixj5JooaAsu9EALw_wcB), for example.
+
+This might be too nit-picky, but I'd definitely prefer something that focuses much more on the engineering side and builds from the ground up there, but assumes you already know the math/python/ML side of things. Thanks in advance!",30,1773086248.0
+"Weekly Entering &amp; Transitioning - Thread 09 Mar, 2026 - 16 Mar, 2026"," 
+
+Welcome to this week's entering &amp; transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&amp;restrict_sr=1&amp;sort=new).",13,1773028887.0
+How do you deal with bad bosses?,blah blah,60,1772812210.0
+How to prep for Full Stack DS interview?,"I have an interview coming up with for a Full stack DS position at a small,public tech adjacent company. Im excited for it since it seems highly technical, but they list every aspect of DS on the job description. It seems ML, AB testing oriented like you'll be helping with building the model and testing them since the product itself is oriented around ML.
+
+The technical part interview consists of python round and onsite (or virtual onsite). 
+
+Has anyone had similar interviews? How do you recommend to prep? I'm mostly concerned how deep to go on each topic or what they are mostly interested in seeing? In the past I've had interviews of all types of technical depth",31,1772761392.0
+Mar 2026 : How effective is a Copilot Studio RAG Agent for easy/medium use-cases?,,7,1772783597.0
+How do you keep track of model iterations in a project?,"At my company some of the ML processes are still pretty immature. For example, if my teammate and I are testing two different modeling approaches, each approach ends up having multiple iterations like different techniques, hyperparameters, new datasets, etc. It quickly gets messy and it’s hard to keep track of which model run corresponds to what. We also end up with a lot of scattered Jupyter notebooks.
+
+To address this I’m trying to build a small internal tool. Since we only use XGBoost, the idea is to keep it simple. A user would define a config file with things like XGBoost parameters, dataset, output path, etc. The tool would run the training and generate a report that summarizes the experiment: which hyperparameters were used, which model performed best, evaluation metrics, and some visualizations.
+
+My hope is that this reduces the need for long, messy notebooks and makes experiments easier to track and reproduce.
+
+What do you think of this?
+
+Edit: I cannot use external tools such as MLflow",29,1772747608.0
+New ML/DS project structure for human &amp; AI,"AI is pushing DS/ML work toward faster, automated, parallel iteration.  
+Recently I found that the bottleneck is no longer training runs : it’s the repo and process design.  
+  
+Most projects are still organized by **file type** (src/, notebooks/, data/, configs/). That’s convenient for browsing, but brittle for operating a an AI agents team.
+
+* Hidden lineage: you can’t answer “what produced this model?” without reading the code. 
+* Scattered dependency: one experiment touches 5 places; easy to miss the real source of truth. 
+* No parallel safety: multiple experiments create conflicts. 
+
+I tried to wrap my head about this topic and propose a better structure:
+
+* Organize by **self-sufficient deliverables**:    
+   * src/ is the main package, the glue stitching it together. 
+   * datasets/ hold self contained dataset, HF style with doc, loading utility, lineage script, versioned by dvc   
+   * model/ - similar to dataset, self-contained, HF style with doc, including script to train, eval, error analysis, etc.    
+   * deployments/ organized by deployment artifacts for different environment 
+* Make **entry points obvious**: each deliverable has local README, one canonical run command per artifact.
+* Make **lineage explicit and mechanical**: DVC pipeline + versioned outputs; 
+* **All context live in the repo**: all insights, experiments, decisions are logged into journal/. Journal log entry are markdown, timestamped, referenced to git hash.
+
+**Process**: 
+
+* Experiments start with a branch exp/try-something-new then either merged back to main or archived. In both case, create a journal entry in main.  
+* Main merge trigger staging, release trigger production. 
+* In case project grow large, easy to split into independent repo.
+
+It may sound heavy in the beginning but once the rules are set, our AI friends take care of the operations and book keeping. 
+
+Curious how you works with AI agents recently and which structure works best for you?   
+",0,1772807601.0
+"[Project] PerpetualBooster v1.9.4 - a GBM that skips the hyperparameter tuning step entirely. Now with drift detection, prediction intervals, and causal inference built in.","Hey r/datascience,
+
+If you've ever spent an afternoon watching Optuna churn through 100 LightGBM trials only to realize you need to re-run everything after fixing a feature, this is the tool I wish I had.
+
+**Perpetual** is a gradient boosting machine (Rust core, Python/R bindings) that replaces hyperparameter tuning with a single `budget` parameter. You set it, train once, and the model generalizes itself internally. No grid search, no early stopping tuning, no validation set ceremony.
+
+```python
+from perpetual import PerpetualBooster
+
+model = PerpetualBooster(objective=""SquaredLoss"", budget=1.0)
+model.fit(X, y)
+```
+
+On benchmarks it matches Optuna + LightGBM (100 trials) accuracy with up to **405x wall-time speedup** because you're doing one run instead of a hundred. It also outperformed AutoGluon (best quality preset) on **18/20 OpenML tasks** while using less memory.
+
+**What's actually useful in practice (v1.9.4):**
+
+**Prediction intervals, not just point estimates** - `predict_intervals()` gives you calibrated intervals via conformal prediction (CQR). Train, calibrate on a holdout, get intervals at any confidence level. Also `predict_sets()` for classification and `predict_distribution()` for full distributional predictions.
+
+**Drift monitoring without ground truth** - detects data drift and concept drift using the tree structure. You don't need labels to know your model is going stale. Useful for anything in production where feedback loops are slow.
+
+**Causal inference built in** - Double Machine Learning, meta-learners (S/T/X), uplift modeling, instrumental variables, policy learning. If you've ever stitched together EconML + LightGBM + a tuning loop, this does it in one package with zero hyperparameter tuning.
+
+**19 objectives** - covers regression (Squared, Huber, Quantile, Poisson, Gamma, Tweedie, MAPE, ...), classification (LogLoss, Brier, Hinge), ranking (ListNet), and custom loss functions.
+
+**Production stuff** - export to XGBoost/ONNX, zero-copy Polars support, native categoricals (no one-hot), missing value handling, monotonic constraints, continual learning (O(n) retraining), scikit-learn compatible API.
+
+**Where I'd actually use it over XGBoost/LightGBM:**
+
+- Training hundreds of models (per-SKU forecasting, per-region, etc.) where tuning each one isn't feasible
+- When you need intervals/calibration without retraining. No need to bolt on another library
+- Production monitoring - drift detection without retraining in the same package as the model
+- Causal inference workflows where you want the GBM and the estimator to be the same thing
+- Prototyping - go from data to trained model in 3 lines, decide later if you need more control
+
+```
+pip install perpetual
+```
+
+GitHub: https://github.com/perpetual-ml/perpetual
+
+Docs: https://perpetual-ml.github.io/perpetual
+
+Happy to answer questions.
+",63,1772632374.0
+Interview process,"We are currently preparing out interview process and I would like to hear what you think as a potential candidate a out what we are planning for a mid level dlto experienced data scientist.
+
+The first part of the interview is the presentation of a take home coding challenge. They are not expected to develop a fully fetched solution but only a POC with a focus on feasibility. What we are most interested in is the approach they take, what they suggest on how to takle the project and their communication with the business partner. There is no right or wrong in this challenge in principle besides badly written code and logical errors in their approach.
+
+For the second part I want to kearn more about their expertise and breadth and depth of knowledge. This is incredibly difficult to asses in a short time. An idea I found was to give the applicant a list of terms related to a topic and ask them which of them they would feel comfortable explaining and pick a small number of them to validate their claim. It is basically impossible to know all of them since they come from a very wide field of topics, but thats also not the goal. Once more there is no right or wrong, but you see in which fields the applicants have a lot of knowledge and which ones they are less familiar with. We would also emphasize in the interview itself that we don't expect them at all to actually know all of them.
+
+What are your thoughts?",35,1772637296.0
+Will subject matter expertise become more important than technical skills as AI gets more advanced?,"I think it is fair to say that coding has become easier with the use of AI. Over the past few months, I have not really written code from scratch, not for production, mostly exploratory work. This makes me question my place on the team. We have a lot of staff and senior staff level data scientists who are older and historically not as strong in Python as I am. But recently, I have seen them produce analyses using Python that they would have needed my help with before AI.
+
+This makes me wonder if the ideal candidate in today’s market is someone with strong subject matter expertise, and coding skill just needs to be average rather than exceptional.",134,1772490575.0
+Does overwork make agents Marxist?,,41,1772510961.0
+How are you using AI?,"Now that we are a few years into this new world, I'm really curious about and to what extent other data scientists are using AI. I work as part of a small team in a legacy industry rather than tech - so I sometimes feel out of the loop with emerging methods and trends. Are you using it as a thought partner? Are you using it to debug and write short blocks of code via a browser? Are you using and directing AI agents to write completely new code?",25,1772466103.0
+So what do y’all think of the Block layoffs?,"My upcoming interview with Block got canceled, and I am in a bit of relief but at the same time it made me question where is the industry in general headed to. Block CEO is attributing the layoffs to AI. As an active job seeker and currently in a “safe” job, I am questioning my decision to whether this is the right time for a job switch, but at the same time is there ever a right time?
+
+Do you think we will see more layoffs in the future because of AI?",110,1772380358.0
+The top 5 most common product analytics case interview questions asked in big tech interviews,"Hey folks,
+
+You might remember me from my previous posts about my [progression into big tech](https://www.reddit.com/r/datascience/comments/1fhli34/my_path_into_dataproduct_analytics_in_big_tech/) or my [guide to passing A/B Test interview questions](https://www.reddit.com/r/statistics/comments/1ikwdud/e_a_guide_to_passing_the_ab_test_interview/). Well, I'm back with what will hopefully be more helpful interview tips.
+
+These are tips specifically for product analytics roles in big tech. So these are roles with titles like Product Analyst, Data Scientist Analytics, or Data Scientist Product Analytics. This post will probably be less relevant to ML and Research type roles.
+
+At big tech companies, they will most likely ask you product case interview questions. Here are the five most common types of questions. This is just based off my experience, having done 11 final round interviews and over 20 technical screens at tech companies in the last few years.
+
+1. Feature change: Instagram recently rolled out a new comment ranking algorithm to a small percentage of users. How would you evaluate it and determine whether to roll it out globally?
+2. Measure Success: How would you measure the success of Spotify Wrapped?
+3. Investigating Metrics: Time spent on the platform has decreased in the last month. How do you go about figuring out what's going on?
+4. Tradeoff: A recent feature change increased revenue but decreased engagement. How do you figure out whether this feature change should be kept or not?
+5. New feature/product: Pretend like Uber Eats doesn't delivery groceries. Walk me through how you would think through whether Uber Eats should invest in grocery delivery.
+
+If you are preparing for big tech interviews for product analytics roles, I recommend you to literally just plug in these types of questions into your AI of choice and ask it to come up with frameworks for you, tailored for whichever company you are interviewing with.
+
+For example, this is the prompt that I used: I have an interview with Uber for a product data scientist position. Here are the five categories of product cases I would like to practice (c/p the five examples from above). Generate two cases per category and ask them to me like a real interview. Do not give me answers or hints, and do not tell me what category of question it is. After I submit my answer, evaluate my answer. Then, ask me the next question.
+
+The frameworks you'll use to answer these questions will be slightly different depending on whether you are interviewing with a SaaS company, multi sided marketplace company, social networking company, etc. I did this for every company I interviewed with.
+
+Hope this helps. Good luck!",153,1772333087.0
+Time Series Themed Children’s Book,"For the parents out there's looking to share the joys of data collection, cleaning, time series modeling, and forecasting error with their little ones. Written completely in rhyme and all about using data to solve problems.
+
+Alternatively, Harry’s Lemonade Solution could be used to teach your parents a little bit about what you do 🙃",47,1772288344.0
+Central Limit Theorem in the wild — what happens outside ideal conditions,,16,1772186895.0
+My experience after final round interviews at 3 tech companies,"Hey folks, this is an update from my previous post ([here](https://www.reddit.com/r/datascience/comments/1qt2hhe/my_thoughts_on_my_recent_interview_experiences_in/)). You might also remember me for my previous posts about how to pass product analytics interviews in tech, and how to pass AB testing/Experimentation interviews. For context, I was laid off last year, took \~7 months off, and started applying for jobs on Jan 1 this year. I've since completed final round interviews at 3 tech companies and am waiting on offers. The types of roles I applied for were product analytics roles, so the titles are like: Data Scientist, Analytics or Product Data Scientist or Data Scientist, Product Analytics. These are not ML or research roles. I was targeting senior/staff level roles.
+
+  
+I'm just going to talk about the final round interviews here since my previous post covered what the tech screens were like.
+
+  
+**MAANG company:**
+
+4 rounds:
+
+* 1 in depth SQL round. The questions were a bit more ambiguous. For example, instead of asking you to calculate Revenue per year and YoY percent change in revenue, they would ask something like ""How would you determine if the business is doing well?"" Or instead of asking you to calculate the % of customers that made a repeat purchase in the last 30 days, they would ask ""How would you decide if customers are coming back or not?""
+* 1 round focused more on stats and probability. This was a product case interview (e.g. This metric is going down, why do you think that is?)  with stats sprinkled in. If you asked them the right questions, they would give you some more data and information and ask you to calculate the probability of something happening
+* 1 round focused purely on product case study. E.g. We are thinking of launching this new feature, how would you figure out if it's a good idea? Or we launched this new product, how would you measure it's success?
+   * I didn't have to go super deep into technical measurement details. It was more about defining what success means and coming up with metrics to measure success
+* 1 round focused on behavioral. I was asked examples of projects where I influenced cross-functionally and about how I use AI.
+
+All rounds were conducted by data scientists. I ended up getting an offer here but I just found out, so I don't have any hard numbers yet.
+
+  
+**Public SaaS company** (not MAANG):
+
+4 rounds:
+
+* 1 round where they gave me some charts and asked me to tell them any insights I saw. Then they gave me some data and I was asked to use that data to dig into why the original chart they showed me had some dips and spikes. I ended up creating some visualizations, cohorted by different segmentations (e.g. customer type, plan type, etc.)
+* 1 round where they asked me about a project that I drove end-to-end, and they asked me a bunch of questions about that one project. They also asked me to reflect on how I could have improved it or done better if I could do it again
+* 1 round focused on product case study. It was basically ""we are thinking of launching this new product, how would you measure success?"". This one got deeper into experimentation and causal inference
+* 1 round focused on behavioral. This one was surprising because they didn't ask me any ""tell me about a time"" questions. I was asked to walk through my resume, starting from the first job that I had listed on there. They did ask me why I was interested in the company and what I was looking for next. It seemed like they were mostly assessing whether I'd be a good fit from a behavioral standpoint, and whether I would be at risk of leaving soon after joining. This was the only interview conducted by someone other than a data scientist.
+
+Haven't heard back from this place yet.
+
+  
+**Private FinTech company:**
+
+4 rounds
+
+* 1 round focused on stats. It was a product case study about ""hey this metric is going down, how would you approach this"", but as the interview went on, they would reveal more information. I was shown output from linear and logistic regression and asked to interpret it, explain the caveats, how I would explain the results to non-technical stakeholders, and how I would improve the regression analyses. To be honest, since I hadn't worked for several months, I am a bit rusty on logistic regression so I didn't remember how to interpret log odds. I was also shown some charts and asked to extract any insights, as well as how would I improve the chart visually. I was also briefly asked about causal inference techniques. This interview took a lot of time because there were so many questions that they asked. They went super deep into the case study, usually my other case study interviews were at a more superficial level.
+* 1 round with a cross-functional partner. It was part case study (we are thinking of investing in building this new feature, how would you determine if it's worth the investment), part asking about my background.
+* 1 round with a hiring manager. I was asked about my resume, how I like to work, and a brief case study
+* 1 round with a cross-functional partner. This was more behavioral, typical ""tell me about a time"" question. 
+
+Haven't heard back from this place yet.
+
+  
+**Overall thoughts**
+
+The MAANG interview was the easiest, I think because there are just so many resources and anecdotes online that I knew pretty much what to expect. The other two companies had far fewer resources online so I didn't know what to expect. I also think general product case study questions are very ""crackable"". I am going to make another post on how I prepared for case study interview questions and provide a framework for the 5 most common types of case study questions. It's literally just a formula that you can follow. Companies are starting to ask about AI usage, which I was not prepared for. But after I was asked about AI usage once, I prepared a story and was much better prepared the next time I was asked about how I use AI. The hardest interview for me was definitely the interview where they went deep into linear/logistic regression and causal inference (fixed effects, instrumental variables), primarily because I've been out of work for so long and hadn't looked at any regression output in months. 
+
+
+
+Anyways, just thought I'd share my experiences for those who having upcoming interviews in tech for product analytics roles in case it's helpful. If there's interest, I'll make another post with all the offers I get and the numbers (hopefully I get more than one). What I can say is that comp is down across the board. The recruiters shared rough ranges (see my previous post for the ranges), and they are less than what I made 2-3 years ago, despite targeting one level up from where I was before. 
+
+Whenever I make these posts, I usually get a lot of questions about how I get interviews....I am sorry, but I really don't have much advice for how to get interviews. I am lucky enough to already have had a big name tech company on my resume, which I'm sure is how I get call backs from recruiters. Of the 3 final rounds that I had, 2 were from a recruiter reaching out on Linkedin and 1 was from a referral. I did have initial recruiter screens and tech screens from my cold applications, but I didn't end up getting final rounds from those. Good luck to everyone looking for jobs and I hope this helps. ",209,1772131692.0
+Should on get a Stats heavy DS degree or Data Science Tech Degree in Today's era,"I have done bsc data science. Now was looking for MSC options.
+
+I came across a good college and they have 2 course for MSc:
+
+1: MSc Statistics and Data Science
+
+2: Msc Data Science
+
+I went thorugh the coursework. Stats and DS is very Stats heavy course, and they have Deep learning as an elective in 3rd Sem. Where as for the DS course the ML,NLP, and ""DL &amp; GEN ai"" are core subjects. Plain DS also has cloud.
+
+So now i am in a dillema.
+
+whether i should go with a course that will give me solid statistics foundation(as i dont have a stats bacground) but less DS related and AI stuff.
+
+Or i should take plain DS where the stats would still be at a very basic level, but they teach the modern stuff like ml,nlp, ""DL &amp; genai"", cloud. I keep saying ""DL &amp; GenAI"" because that is one subject in the plain msc.
+
+  
+**Goal**: I dont want to become a researcher, My current aim is to become a Data Scientist, and also get into AI
+
+It would be really appreciated if someone can help me solve this dillema.
+
+Sharing the curriculum
+
+[Msc Stats And DS pic 1](https://preview.redd.it/kyx5llb1uvlg1.png?width=576&amp;format=png&amp;auto=webp&amp;s=bd1b18f64c9faaf83ef2b52a0c60426c87e30deb)
+
+[Msc Stats And DS pic 2](https://preview.redd.it/20303b08uvlg1.png?width=577&amp;format=png&amp;auto=webp&amp;s=3519e15b50956617c20196c84351db4936df9d9c)
+
+[Msc Data Science](https://preview.redd.it/o02j4jzbuvlg1.png?width=490&amp;format=png&amp;auto=webp&amp;s=64c9dbb7ec012a4815caa74563498cfa78563c73)",83,1772125350.0
+"New video tutorial: Going from raw election data to recreating the NYTimes ""Red Shift"" map in 10 minutes with DAAF and Claude Code. With fully reproducible and auditable code pipelines, we're fighting AI slop and hallucinations in data analysis with hyper-transparency!","[DAAF](https://github.com/DAAF-Contribution-Community/daaf) (the Data Analyst Augmentation Framework, my open-source and \*forever-free\* data analysis framework for Claude Code) was designed from the ground-up to be a domain-agnostic force-multiplier for data analysis across disciplines -- and in [my new video tutorial this week](https://www.youtube.com/watch?v=G5uKSlI6jls), I demonstrate what that actually looks like in practice!
+
+https://preview.redd.it/avnvxd9r8rlg1.png?width=1280&amp;format=png&amp;auto=webp&amp;s=c767bee508cb91a6a753652395acbfd09f108551
+
+I launched the Data Analyst Augmentation Framework last week with 40+ education datasets from the Urban Institute Education Data Portal as its main demo out-of-the-box, but I purposefully designed its architecture to allow anyone to bring in and analyze their own data with almost zero friction.
+
+In my newest video, I run through the complete process of teaching DAAF how to use election data from the [MIT Election Data and Science Lab](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VOQCHQ) (via Harvard Dataverse) to almost perfectly recreate one of my favorite data visualizations of all time: [the NYTimes ""red shift"" visualization](https://www.nytimes.com/interactive/2024/11/06/us/politics/presidential-election-2024-red-shift.html) tracking county-level vote swings from 2020 to 2024. In **less than 10 minutes** of active engagement and only a few quick revision suggestions, I'm left with:
+
+* A shockingly faithful recreation of the NYTimes visualization, both static \*and\* interactive versions
+* An in-depth research memo describing the analytic process, its limitations, key learnings, and important interpretation caveats
+* A fully auditable and reproducible code pipeline for every step of the data processing and visualization work
+* And, most exciting to me: A modular, self-improving data documentation reference ""package"" (a Skill folder) that allows anyone else using DAAF to analyze this dataset as if they've been working with it for years
+
+This is what DAAF's extensible architecture was built to do -- facilitate the rapid but rigorous ingestion, analysis, and interpretation of \*any\* data from \*any\* field when guided by a skilled researcher. This is the community flywheel I’m hoping to cultivate: the more people using DAAF to ingest and analyze public datasets, the more multi-faceted and expansive DAAF's analytic capabilities become. We've got over 130 unique installs of DAAF as of this morning -- join the ecosystem and help build this inclusive community for rigorous, AI-empowered research!
+
+If you haven't heard of DAAF, learn more about my vision for DAAF, what makes DAAF different from other attempts to create LLM research assistants, what DAAF currently can and cannot do as of today, how you can get involved, and how you can get started with DAAF yourself at the GitHub page:
+
+[https://github.com/DAAF-Contribution-Community/daaf](https://github.com/DAAF-Contribution-Community/daaf)
+
+**Bonus**: The Election data Skill is now part of the core DAAF repository. Go use it and play around with it yourself!!!",22,1772117568.0
+Where should Business Logic live in a Data Solution?,,20,1772054471.0
+Spark SQL refresher suggestions?,"I just joined a a company that uses Databricks. It's been a while since I've used SQL intensively and think I could benefit from a refresher. My understanding is that Spark SQL is slightly different from SQL Server. I was wondering if anyone could suggest a resource that would be helpful in getting me back up to speed.
+
+  
+TIA",35,1772040670.0
+"LLMs need ontologies, not semantic models","Hey folks, this is your regular LLM PSA in a few bullet points from the messenger that doesn't mind being shot (dlthub cofounder).
+
+\- You're feeding data models to LLMs  
+\- a data model is actually created based on raw data and business ontology  
+\- Once you encode ontology into it, most meaning is lost and remains with the architects (data literacy, or the map)
+
+When you ask a business question, you're asking an ontological question ""Why did x go down?""
+
+Without the ontology map, models cannot answer these questions without guessing (using own ontology).
+
+If you give it the semantic layer, they can answer ""how many X happened"" which is not a reasoning question, but a retrieval question.
+
+So tldr, ontology driven data modeling is coming, i was already demonstrating it a couple weeks back on our blog (using 20 business questions is enough to bootstrap an ontology).
+
+**What does this mean?**
+
+Ontology + raw data + business questions = data stack, you will no longer be needed for classic stuff like your data literacy or modeling skills (great, who liked to type sql anyway right? let's do DS, ML instead). You'll be needed to set up these systems and keep them on track, manage their semantic drift, maintain the ontology
+
+**What should you do?**
+
+If you don't know what an ontology is and how its used to model data, start learning now. While there isn't much on ontology driven dimensional modeling (did i make this up?), you can find enough resources online to get you started.
+
+**Is legacy a safe island we can sit on?**  
+Did you see IBM stock drop 13% in 1 day because cobol legacy now belongs to agents? My guess is legacy island is sinking.
+
+Hope you future proof yourselves and don't rationalize yourselves out of a job
+
+resources:  
+blog about what an ontology does and how it relates to the data you know  
+[https://dlthub.com/blog/ontology](https://dlthub.com/blog/ontology)  
+blog demonstrating how using 20 questions can bootstrap an ontology and enable ontology driven data modeling  
+[https://dlthub.com/blog/dlt-ai-transform](https://dlthub.com/blog/dlt-ai-transform)
+
+Are you being sold something here? Not really - we are open core company doing something unrelated, we are looking to leverage these things for ourselves.
+
+hope you enjoy the philosophy as much as I enjoyed writing it out.",0,1772093905.0
+what changed between my failed interviews and the one that got me an offer,"i went through a pretty rough interview cycle last year applying to data analyst / data scientist roles (mostly around nyc). made it to final rounds a few times, but still got rejected.
+
+i finally landed an offer a few months ago, and thought i’d just share what changed and might guide others going through the same thing right now:
+
+* **stopped treating sql rounds like coding tests.** i think this mindset is hard to change if you’re used to just grinding leetcode. so you just focus on getting the correct query and stop talking when it runs. but what really matters imo is mentioning assumptions, edge cases, tradeoffs, and performance considerations (esp. for large tables).
+* **practiced structured frameworks for product questions**. these were usually the qs i didn’t perform well in, since i would panic when asked how to measure engagement or explain why retention dropped. but a simple flow like goal and user segment → 2-3 proposed metrics → trade-offs → how i’d validate, helped organize my thoughts in the moment.
+* **focused more on explaining my thinking, not impressing**. i guess this is more of a mindset thing, but in early interviews i would always try to prove i was smart. but there’s a shift when you focus more on being clear and structured and showing how you perform on a real team/with stakeholders/partners.
+
+so essentially for me the breakthrough wasn’t just to learn another tool or grind more questions. though i’m no longer interviewing for data roles, i’d love to hear other successful candidate experiences. might help those looking for tips or even just encouragement on this sub! :)",146,1771952532.0
+What is your (python) development set up?,"My setup on my personal machine has gotten stale, so I'm looking to install everything from scratch and get a fresh start. I primarily use python (although I've shipped things with Java, R, PHP, React).  
+## What do you use?
+1. Virtual Environment Manager
+1. Package Manager
+1. Containerization
+1. Server Orchestration/Automation (if used)
+1. IDE or text editor
+1. Version/Source control
+1. Notebook tools  
+  
+
+## How do you use it?
+1. What are your primary use cases (e.g. analytics, MLE/MLOps, app development, contributing to repos, intelligence gathering)?
+1. How does your setup help with other tech you have to support? (database system, sysadmin, dashboarding tools /renderers, other programming/scripting languages, web or agentic frameworks, specific cloud platforms or APIs you need...)
+1. How do you manage dependencies?
+1. Do you use containers in place of environments?
+1. Do you do personal projects in a cloud/distributed environment?  
+  
+My version of python got a little too stale and the conda solver froze to where I couldn't update/replace the solver, python, or the broken packages. This happened while I was doing a takehome project for an interview:,)  
+So I have to uninstall anaconda and python anyway.  
+  
+I worked at a FAANG company for 5 years, so I'm used to production environment best practices, but a lot of what I used was in-house, heavily customized, or simply overkill for personal projects. I've deployed models in production, but my use cases have mostly been predictive analytics and business tooling.  
+  
+I have ADHD so I don't like having to worry about subscriptions, tokens, and server credits when I am just doing things to learn or experiment. But I'm hoping there are best practices I can implement with the right (FOSS) tools to keep my skills sharp for industry standard production environments. Hopefully we can all learn some stuff to make our lives easier and grow our skills!
+",54,1771963538.0
+Corperate Politics for Data Professionals,"I recently learned the hard way that, even for technical roles, like DS, at very technical companies, corperate politics and managing relationships, positioning, and expectiations plays as much of a role as technical knowledge and raw IQ.
+
+What have been your biggest lessons for navigating corperate environments and what advice would you give to young DS who are inexperienced in these environments?",63,1771952992.0
+What is going on at AirBnB recruiting??,"Most recently I had a recruiter TEXT MY FATHER about a role at AirBnB. Then he tried to add me and message me on linkedin. I have no idea how he got one of my family members numbers (I mean he probably bought data froma broker, but this has never happened before).
+
+The professionalism in recruiters has definitely degraded in the past few years, but I've noticed shenanigans like this with AirBnB every 3 to 6 months. Each hiring season I'll see several contract roles at AirBnB posted at the same time with different recruiting firms. Job description is almost identical. After we get in touch, almost all will ghost me. About 2 will set up a call. Recruiter call goes well, they say theyll connect me to hiring manager and then disappear. The first couple times I followed up a few days later, then a week, another week, two weeks after that... Nothing. 
+
+Meta and google are doing this a bit too, but AirBnB is just constant with this nonsense. I don't even click on their job postings or interact with recruiters for them anymore. Is this a scam? Are they having trouble with hiring freezes or posting ghost jobs? Can anyone shed some light on this or confirm having a similar experience?",21,1771883260.0
+Large Language Models for Mortals: A Practical Guide for Analysts,"Shameless promotion -- I have recently released a book, [Large Language Models for Mortals: A Practical Guide for Analysts](https://crimede-coder.com/blogposts/2026/LLMsForMortals).
+
+https://preview.redd.it/7t71ql8ek9jg1.png?width=3980&amp;format=png&amp;auto=webp&amp;s=1870a49ec6030cad49c364062c02cf5da166993f
+
+The book is focused on using foundation model APIs, with examples from OpenAI, Anthropic, Google, and AWS in each chapter. The book is compiled via Quarto, so all the code examples are up to date with the latest API changes. The book includes:
+
+* Basics of LLMs (via creating a small predict the next word model), and some examples of calling local LLM models from huggingface (classification, embeddings, NER)
+* An entry chapter on understanding the inputs/outputs of the API. This includes discussing temperature, reasoning/thinking, multi-modal inputs, caching, web search, multi-turn conversations, and estimating costs
+* A chapter on structured outputs. This includes k-shot prompting, parsing JSON vs using pydantic, batch processing examples for all model providers, YAML/XML examples, evaluating accuracy for different prompts/models, and using log-probs to get a probability estimate for a classification
+* A chapter on RAG systems: Discusses semantic search vs keyword via plenty of examples. It also has actual vector database deployment patterns, with examples of in-memory FAISS, on-disk ChromaDB, OpenAI vector store, S3 Vectors, or using DB processing directly with BigQuery. It also has examples of chunking and summarizing PDF documents (OCR, chunking strategies). And discusses precision/recall in measuring a RAG retrieval system.
+* A chapter on tool-calling/MCP/Agents: Uses an example of writing tools to return data from a local database, MCP examples with Claude Desktop, and agent based designs with those tools with OpenAI, Anthropic (showing MCP fixing queries), and Google (showing more complicated directed flows using sequential/parallel agent patterns). This chapter I introduce LLM as a judge to evaluate different models.
+* A chapter with screenshots showing LLM coding tools -- GitHub Copilot, Claude Code, and Google's Antigravity. Copilot and Claude Code I show examples of adding docstrings and tests for a current repository. And in Claude Code show many of the current features -- MCP, Skills, Commands, Hooks, and how to run in headless mode. Google Antigravity I show building an example Flask app from scratch, and setting up the web-browser interaction and how it can use image models to create test data. I also talk pretty extensively
+* Final chapter is how to keep up in a fast paced changing environment.
+
+To preview, the first 60+ pages [are available here](https://crimede-coder.com/blogposts/2026/LLMsForMortals). Can purchase worldwide in [paperback](https://crimede-coder.com/cdcstore/product/large-language-models-for-mortals/) or [epub](https://crimede-coder.com/cdcstore/product/large-language-models-for-mortals-a-practical-guide-for-analysts-with-python/). Folks can use the code LLMDEVS for 50% off of the epub price.
+
+I wrote this because the pace of change is so fast, and these are the skills I am looking for in devs to come work for me as AI engineers. It is not rocket science, but hopefully this entry level book is a one stop shop introduction for those looking to learn.",37,1771848735.0
+How To Build A Rag System Companies Actually Use,,0,1771942562.0
+How to not get discouraged while searching for a job?,"The market has not been forgiving, especially when it comes to interviews. I am not sure if anyone else has noticed, but companies seem to expect flawless interviews and coding rounds. I have faced a few rejections over the past couple of months, and it is getting harder to trust my skills and not feel like I will be rejected in the next interview too.
+
+How do you change your mindset to get through a time like this?",82,1771794735.0
+Requesting feedback once more,Trying to figure out what to dumb down and what to elaborate more on,0,1771872502.0
+"Weekly Entering &amp; Transitioning - Thread 23 Feb, 2026 - 02 Mar, 2026"," 
+
+Welcome to this week's entering &amp; transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&amp;restrict_sr=1&amp;sort=new).",3,1771822897.0
+Data Catalog Tool - Sanity Check,,4,1771724786.0
+What should I tell the students about job opportunities?,"I am a data scientist with almost two years of experience. I mainly work on SQL, Pandas, Power BI dashboards, credit risk modeling, MLOps, and a small part of GenAI architecture using Redis workers.
+
+I have been invited to my college, where I completed my Masters in Data Science, to give a guest lecture in the first week of March. I chose the topic “end to end ML building” where I plan to talk about:
+
+* Data validation using pandera
+* Feature store
+* Model training
+* Model serving using fastapi
+* Automation using airflow
+* Model monitoring
+* Containerization using docker
+
+I am comfortable teaching this because I use many of these tools at work and in personal projects.
+
+However, I am worried about one thing. Students may ask me about AI replacing jobs. They will graduate next year and they might ask:
+
+* Will there still be jobs?
+* Will our skills still be valuable?
+* Is AI removing entry level roles?
+
+Even I sometimes feel uncertain. Tools like claude and other AI systems are becoming very powerful. I am trying to learn advanced skills like production ML pipelines to stay relevant. hoping these harder skills will keep me relevant longer.
+
+But I am not sure how to confidently answer students when they ask about job security. i don't want to scare them.
+
+I need guidance on what I should tell them about the future of AI and jobs.",186,1771647173.0
+Roast my AB test analysis [A],"I have just finished up a sample analysis on an AB test dummy dataset, and would love feedback.
+
+The dataset is from Udacity's AB Testing course. It tracks data on two landing page variations, treatment and control, with mean conversion rate as the defining metric.
+
+In my analysis, I used an alpha of 0.05, a power of 0.8, and a practical significance level of 2%, meaning the conversion rate must see at least a 2% lift to justify the costs of implementation. The statistical methods I used were as follows:
+
+1. Two-proportions z-test
+2. Confidence interval
+3. Sign test
+4. Permutation test
+
+See the results [here](https://oineaoifnaeofineqpinafasfaefeafefaefqw.com/). Thanks for any thoughts on inference and clarity.
+
+[Edit]: for those who don’t wish to create an account, you can log in with credentials *user* and *password*.",16,1771677110.0
+Does anyone have good recommendations for learning AI/LLM engineering with Typescript?,"Hi. I am looking for some resources on learning AI engineering with Typescript. Does anyone have any good recommendations? I know there are some Typescript tutorials for a few widely used packages like OpenAI SDK and Langchain, but I wanted something a bit more comprehensive that is not specific library-focused.
+
+Any input would be appreciated, thank you!",9,1771549605.0
+"AI Was Meant to Free Workers, But Startup Employees Are Working 12-Hour Days",,268,1771474583.0
+Toronto active data science related job openings numbers - pretty discouraging - how is it in your city?,"I’m feeling pretty discouraged about the data science job market in Toronto.
+
+I built a scraper and pulled active roles from SimplyHired + LinkedIn. I was logged into LinkedIn while scraping, so these are not just promoted posts.
+
+My search keywords were mainly data scientist and data analyst, but a lot of other roles show up under those searches, so that’s why the results include other job families too.
+
+I capped scraping at 18 pages per site (LinkedIn + SimplyHired), because after that the titles get even less relevant.
+
+Total unique active positions: **617**
+
+Breakdown of main relevant categories:
+
+* Data analyst related: **233**
+* Data scientist related: **124**
+* Machine learning engineer related: **58**
+* Business intelligence specialist: **41**
+* Data engineer: **37**
+* Data science / ML researcher: **33**
+* Analytics engineer: **11**
+* Data associate: **9**
+
+Other titles were hard to categorize: GenAI consultants, biostatistician, stats &amp; analytics software engineer, software engineer (ML), pricing analytics architect, etc.
+
+My scraper is obviously not perfect. Some roles were likely missed. Some might be on Indeed or Glassdoor and not show up on LinkedIn or SimplyHired, although in my experience most roles get cross-posted. So let's take the 600 and double it. That’s \~1,200 active DS / ML / DA related roles in the GTA.
+
+Short-term contracts usually don’t get posted like this. Recruiters reach out directly. So let’s add another 500 active short-term contracts floating around. We still end up with less than 2K active positions.
+
+I assume there are thousands, if not tens of thousands, of people right now applying for DS / ML roles here. That ratio alone explains why even getting an interview feels hard.
+
+For context, companies that had noticeably more active roles in my list included: Allstate, Amazon Development Centre Canada ULC, Atlantis IT Group, Aviva, Canadian Tire Corporation, Capital One, CPP Investments, Deloitte, EvenUp, Keystone Recruitment, Lyft, most banks - TD, RBC, BMO, Scotia, StackAdapt, Rakuten Kobo.
+
+There are a lot of other companies in my list, but most have only one active DS related position.",40,1771470697.0
+Not quite sure how to think of the paradigm shift to LLM-focused solution,"For context, I work in healthcare and we're working on predicting likelihood of certain diagnosis from medical records (i.e. a block of text). An (internal) consulting service recently made a POC using LLM and achieved high score on test set. I'm tasked to refine and implement the solution into our current offering.
+
+Upon opening the notebook, I realized this so called LLM solution is actually extreme prompt engineering using chatgpt, with a huge essay containing excruciating details on what to look for and what not to look for.
+
+I was immediately turned off by it. A typical ""interesting"" solution in my mind would be something like looking at demographics, cormobidity conditions, other supporting data (such as lab, prescriptions...et.c). For text cleaning and extracting relevant information, it'd be something like training NER or even tweaking a BERT.
+
+This consulting solution aimed to achieve the above simply by asking.
+
+When asked about the traditional approach, management specifically requires the use of LLM, particular the prompt type, so we can claim using AI in front of even higher up (who are of course not technical).
+
+At the end of the day, a solution is a solution and I get the need to sell to higher up. However, I found myself extremely unmotivated working on prompt manipulation. Forcing a particular solution is also in direct contradiction to my training (you used to hear a lot about Occam's razor).
+
+Is this now what's required for that biweekly paycheck? That I'm to suppress intellectual curiosity and more rigorous approach to problem solving in favor of calming to be using AI? Is my career in data science finally coming to an end? I'm just having existential crisis here and perhaps in denial of the reality I'm facing.",124,1771444376.0
+[Update] How to coach an insular and combative science team,"See original post [here](https://www.reddit.com/r/datascience/comments/1r1qo10/comment/o4tynuu/?context=3)
+
+I really appreciate the advice from the original thread. I discovered I was being too kind. The approaches I described were worth trying in good faith but it was enabling the negative behavior I was attempting to combat. I had to accept this was not a coaching problem. Thanks to the folks who responded and called this out.
+
+I scheduled system review meetings with VP/Director-level stakeholders from both the business and technical side. For each system I wrote a document enumerating my concerns alongside a log of  prior conversations I'd had with the team on the subject describing what was raised and what was ignored. Then I asked the team to walk through and defend their design decisions in that room. It was catastrophic. It became clear to others that the services were poorly built and the scientists fundamentally misunderstood the business problems they were trying to solve.  
+  
+That made the path forward straightforward. The hardest personalities were let go. These were personalities who refused to acknowledge fault and decided to blame their engineering and business partners when the problems were laid bare.   
+  
+Anyone remaining from the previous org has been downleveled and needs to earn the right to lead projects again. The one service with genuine positive ROI survived. In the past, that team transitioned as software engineers under a new manager specifically to create distance from the existing dysfunction. Some of the scientists who left are now asking to return which is positive signal that this was the right move.",9,1771480705.0
+Are you doing DS remote or Hybrid or Full-time office ?,For remote DS what could move you to a hybrid or full time office roles ? For those who made or had to make a switch from remote to hybrid or full-time office what is your takeaway. ,7,1771471602.0
+"Loblaws Data Science co-op interview, any advice?","just landed a round 1 interview for a Data Science intern/co-op role at loblaw.
+
+it’s 60 mins covering sql, python coding, and general ds concepts. has anyone interviewed with them recently? just tryna figure out if i should be sweating leetcode rn or if it’s more practical pandas/sql manipulation stuff.
+
+would appreciate any insights on the difficulty or the vibe of the technical screen. ty!",11,1771442917.0
+Career advice for new grads or early career data scientists/analysts looking to ride the AI wave,"From what I'm starting to see in the job market, it seems to me that the demand for ""traditional"" data science or machine learning roles seem be decreasing and shifting towards these new LLM-adjacent roles like AI/ML engineers. I think the main caveat to this assumption are DS roles that require strong domain knowledge to begin with and are more so looking to add data science best practices and problem framing to a team (think fields like finance or life sciences). Honestly it's not hard to see why as someone with strong domain knowledge and basic statistics can now build reasonable predictive models and run an analysis by querying an LLM for the code, check their assumptions with it, run tests and evals, etc. 
+
+Having said that, I'm curious what the subs advice would be for new grads (or early career DS) who graduated around the time of the ChatGPT genesis to maximize their chance of breaking into data? Assume these new grads are bootcamp graduates or did a Bachelors/Masters in a generic data science program (analysis in a notebook, model development, feature engineering, etc) without much prior experience related to statistics or programming. Asking new DS to pivot and target these roles just doesn't seem feasible because a lot of the time the requirements are often a strong software engineering background as a bare minimum.
+
+Given the field itself is rapidly shifting with the advances in AI we're seeing (increased LLM capabilities, multimodality, agents, etc), what would be your advice for new grads to break into data/AI? Did this cohort of new grads get rug-pulled? Or is there still a play here for them to upskill in other areas like data/analytics engineering to increase their chances of success?",68,1771347768.0
+"Been failing interviews, is it possible my current job is as good as it gets?","I’ve been interviewing for the past few months across big tech, hedge funds and startups. Out of 8 companies, I’ve only made it to one onsite and almost got the offer. The rest were rejections at the hiring manager or technical rounds, and one role got filled before I could even finish the technical interviews.
+
+I’ve definitely been taking notes and improving each time, but data science interviews feel so different from company to company that it’s hard to prepare in a consistent way and build momentum.
+
+It’s really getting to me now and I have started wondering if maybe I’m just not good enough to land a higher paying role, and if my current job might be my ceiling. For context, I’m targeting senior data scientist (ML) roles in a very high cost of living area.
+
+Would appreciate hearing from others who’ve been through something similar.",94,1771271346.0
+Current role only does data science 1/4 of the year,"Title. The rest of the year I’m more doing data engineering/software engineering/business analyst type stuff. (I know that’s a lot of different fields but trust me). Will this hinder my long term career? I plan to stay here for 5 years so they pay for my grad program and vest my 401k. As of now I’m basically creating one xgboost model a year and just doing analysis for the rest of the year based off that model. (Hard to explain without explaining my entire job, basically we are the stakeholders of our own models in a way, with oversight of course). I’m just worried in 5 years when I apply to new jobs I won’t be able to talk about much data science. Our team wants to do more sexy stuff like computer vision but we are too busy with regulatory fillings that it’s never a priority. The good news is I have great job security because of this. The bad news is I don’t do any experimentation or “fun” data science. ",75,1771272964.0
+"Weekly Entering &amp; Transitioning - Thread 16 Feb, 2026 - 23 Feb, 2026"," 
+
+Welcome to this week's entering &amp; transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&amp;restrict_sr=1&amp;sort=new).",8,1771218070.0
+"Today, I’m launching DAAF, the Data Analyst Augmentation Framework: an open-source, extensible workflow for Claude Code that allows skilled researchers to rapidly scale their expertise and accelerate data analysis by 5-10x -- * without * sacrificing scientific transparency, rigor, or reproducibility","Today, I’m launching [**DAAF**, the **D**ata **A**nalyst **A**ugmentation **F**ramework](https://github.com/DAAF-Contribution-Community/daaf): an open-source, extensible workflow for Claude Code that allows skilled researchers to rapidly scale their expertise and accelerate data analysis by as much as 5-10x -- without sacrificing the transparency, rigor, or reproducibility demanded by our core scientific principles. And you (yes, YOU) can install and begin using it in **as little as 10 minutes** from a fresh computer with a high-usage Anthropic account (crucial accessibility caveat, it’s unfortunately very expensive!).
+
+DAAF explicitly embraces the fact that LLM-based research assistants will never be perfect and can never be trusted as a matter of course. But by providing strict guardrails, enforcing best practices, and ensuring the highest levels of auditability possible, DAAF ensures that LLM research assistants **can still be immensely valuable** for critically-minded researchers capable of verifying and reviewing their work. In energetic and vocal opposition to deeply misguided attempts to replace human researchers, DAAF is intended to be a **force-multiplying ""exo-skeleton""** for human researchers (i.e., firmly keeping humans-in-the-loop).
+
+The base framework comes ready out-of-the-box to analyze any or all of the 40+ foundational public education datasets available via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), and is readily extensible to new data domains and methodologies with a suite of built-in tools to ingest new data sources and craft new Skill files at will! 
+
+With DAAF, you can go from a research question to a **shockingly** nuanced research report with sections for key findings, data/methodology, and limitations, as well as bespoke data visualizations, with only five minutes of active engagement time, plus the necessary time to fully review and audit the results (see my [10-minute video demo walkthrough](https://youtu.be/ZAM9OA0AlUs)). To that crucial end of facilitating expert human validation, all projects come complete with a fully reproducible, documented analytic code pipeline and consolidated analytic notebooks for exploration. Then: request revisions, rethink measures, conduct new subanalyses, run robustness checks, and even add additional deliverables like interactive dashboards, policymaker-focused briefs, and more -- all with just a quick ask to Claude. And all of this can be done \*in parallel\* with multiple projects simultaneously.
+
+By open-sourcing DAAF under the GNU LGPLv3 license as a **forever-free and open and extensible framework**, I hope to provide a foundational resource that the entire community of researchers and data scientists can use, learn from, and extend via critical conversations and collaboration together. By pairing DAAF with an intensive array of educational materials, tutorials, blog deep-dives, and videos via project documentation and the [DAAF Field Guide Substack](https://daafguide.substack.com/) (MUCH more to come!), I also hope to rapidly accelerate the readiness of the scientific community to genuinely and critically engage with AI disruption and transformation writ large.
+
+I don't want to oversell it: DAAF is far from perfect (much more on that in the full README!). But it is already extremely useful, and my intention is that this is the **worst that DAAF will ever** be from now on given the rapid pace of AI progress and (hopefully) community contributions from here. What will tools like this look like by the end of next month? End of the year? In two years? Opus 4.6 and Codex 5.3 came out literally as I was writing this! The implications of this frontier, in my view, are equal parts existentially terrifying and potentially utopic. With that in mind – more than anything – I just hope all of this work can somehow be useful for my many peers and colleagues trying to ""catch up"" to this rapidly developing (and extremely scary) frontier. 
+
+[Learn more about my vision for DAAF](https://github.com/DAAF-Contribution-Community/daaf#vision--purpose), what makes DAAF different from other attempts to create LLM research assistants, what DAAF currently can and cannot do as of today, how you can get involved, and how you can get started with DAAF yourself!
+
+Never used Claude Code? No idea where you'd even start? [My full installation guide](https://github.com/DAAF-Contribution-Community/daaf/blob/main/user_reference/01_installation_and_quickstart.md) walks you through every step -- but hopefully this video shows how quick a [full DAAF installation can be from start-to-finish. Just 3mins](https://www.youtube.com/watch?v=jqkVLXA1CV4)!
+
+So there it is. I am absolutely as surprised and concerned as you are, believe me. With all that in mind, I would \*love\* to hear what you think, what your questions are, what you’re seeing if you try testing it out, and absolutely every single critical thought you’re willing to share, so we can learn on this frontier together. Thanks for reading and engaging earnestly!",0,1771253160.0
+Best technique for training models on a sample of data?,"Due to memory limits on my work computer I'm unable to train machine learning models on our entire analysis dataset. Given my data is highly imbalanced I'm under-sampling from the majority class of the binary outcome. 
+
+What is the proper method to train ML models on sampled data with cross-validation and holdout data?
+
+After training on my under-sampled data should I do a final test on a portion of ""unsampled data"" to choose the best ML model?",41,1771124092.0
+"Outside the US, What is the avg salary someone can get in like Canada, UK, Germany or other countries? For early level","Hi,i was considering to move to different countries for Product/market DS roles. i was wondering for early level how much salary is good or can expect? (If you get paid about 150k in the US), for early level (2-3 Years of experience) 
+
+Or you could say top range in this countries for this role",8,1771104468.0
+LLMs for data pipelines without losing control (API → DuckDB in ~10 mins),"Hey folks,
+
+I’ve been doing data engineering long enough to believe that “real” pipelines meant writing every parser by hand, dealing with pagination myself, and debugging nested JSON until it finally stopped exploding.
+
+I’ve also been pretty skeptical of the “just prompt it” approach.
+
+Lately though, I’ve been experimenting with a workflow that feels less like hype and more like controlled engineering, instead of starting with a blank [`pipeline.py`](http://pipeline.py), I:
+
+* start from a scaffold (template already wired for pagination, config patterns, etc.)
+* feed the LLM structured docs
+* run it, let it fail
+* paste the error back
+* fix in one tight loop
+* validate using metadata (so I’m checking what actually loaded)
+
+LLM does the mechanical work, I stay in charge of structure + validation
+
+[AI-assisted data ingestion](https://preview.redd.it/18uels5nsijg1.png?width=1536&amp;format=png&amp;auto=webp&amp;s=5fb68e761f9b30f573f098c7c342f18d73ab741c)
+
+We’re doing a live session on Feb 17 to test this in real time, going from empty folder → github commits dashboard (duckdb + dlt + marimo) and walking through the full loop live
+
+if you’ve got an annoying API (weird pagination, nested structures, bad docs), bring it, that’s more interesting than the happy path.
+
+we wrote up the full workflow with examples [here](https://dlthub.com/blog/dtc-llm-native) 
+
+Curious, what’s the dealbreaker for you using LLMs in pipelines?",1,1771102452.0
+What differentiates a high impact analytics function from one that just produces dashboards?,"I’m curious to hear from folks who’ve worked inside or alongside analytics teams. In your experience, what actually separates analytics groups that influence business decisions from those that mostly deliver reporting?",62,1771015103.0
+Where do you see HR/People Analytics evolving over the next 5 years?,"Curious how practitioners see the field shifting, particularly around:
+
+* AI integration
+* Predictive workforce modeling
+* Skills-based org design
+* Ethical boundaries
+* Data ownership changes
+* HR decision automation
+
+What capabilities do you think will define leading functions going forward?",28,1771015835.0
+Mock interviews,Any other platform like prepfully for mock interviews from faang ds? Prepfully charges a lot. Any other place?,9,1771013421.0
+"What would you do with this task, and how long would it take you to do it?","I'm going to describe a situation as specifically as I can. I am curious what people would do in this situation, I worry that I complicate things for myself. I'm describing the whole task as it was described to me and then as I discovered it.
+
+Ultimately, I'm here to ask you, **what do you do, and how long does it take you to do it?**
+
+
+I started a new role this month, I am new to advertising modeling methods like mmm, so I am reading a lot about how to apply the methods specific to mmm in R and python, I use VScode, I don't have a github copilot license, I get to use copilot through windows office license. Although this task did not involve modeling, I do want to ask about that kind of task another day if this goes over well.
+
+
+##### The task
+5, excel sheets are to be provided. You are told that this is a clients data that was given to another party for some other analysis and augmentation. This is a quality assurance task. The previous process was as follows;
+
+##### the data
+* the data structure: 1 workbook per industry for 5 industries
+* 4 workbooks had 1 tab, 1 workbook had 3 tabs
+* each tab had a table that had a date column in days, 2 categorical columns advertising_partner, line_of_business and at least 2 numeric columns per work book.
+* some times data is updated from our side and the partner has to redownload the data and reprocess and share again
+
+##### the process
+* this is done once per client, per quarter (but it's just this client for now)
+* open each workbook
+* navigate to each tab
+* the data is in a ""controllable"" table
+
+ |   | | | | |
+---|---|---| ---|---|---|
+bing| bing | | |
+home | home | | |
+impressions | spend | | partner dropdown| line of business dropdown
+
+* where bing and home are controlled with drop down toggles, with a combination of 3-4 categories each.
+* compare with data that is to be downloaded from a tableau dashboard
+* end state: the comparison of the metrics in tableau to the excel tables to ensure that ""the numbers are the same""
+* the categories presented map 1 to 1 with the data you have downloaded from tableau
+* aggregate the data in a pivot table, select the matching categories, make sure the values match
+
+
+
+#### additional info about the file
+*  the summary table is a complicated sumproduct look up table against an extremely wide table hidden to the left. the summary table can start as early as AK and as late as FE.
+* there are 2 broadly different formats of underlying data in the 5 notebooks, with small structure differences between the group of 3.
+
+###### in the group of 3
+* the structure of this wide table is similar to the summary table with categories in the column headers describing the metric below it. but with additional categories like region, which is the same value for every column header. 1 of these tables has 1 more header category than the other 2
+* the left most columns have 1 category each, there are 3 date columns for day, quarter.
+
+
+| | | | | | |
+|---|---|----|----| ---- | ---- | ---- | ---- |
+| | | | 
+| | REGION |  | USA | USA | USA
+| | PARTNER | | bing  | bing | google |
+| | LOB | | home | home | auto |
+|  |  |  | impressions | spend | ...etc|
+| date | quarter|  | impressions| spend | ...etc|
+| 2023-01-01 | q1|  | 1| 2 | ...etc |
+| 2023-01-02 | q1|  | 3| 4 | ...etc |
+
+
+###### in the group of 2
+
+* the left most categories are actually the categorical headers in the group of 3, and the metrics, the values in each category mach
+* the dates are now the headers of this very wide table
+* the header labels are separated from the start of the values by 1 column
+* there is an empty row immediately below the final row for column headers.
+
+
+| | | | | | | |
+|---|---|----|----| ---- | ---- | ---- | ---- | ---- |
+| | | | date Label| | 2023-01-01 | 2023-01-02 |
+| | | | year| | 2023 | 2023 |
+| | | | quarter| | q1 | q1 | 
+| blank row | | | | | | |
+| REGION | PARTNER | LOB | measure| | | |
+| blank row | | | | | | |
+| US | bing | home | impressions |  | 1 | 3| 
+| US | bing | home | spend |  | 2 | 4 | 
+| US | google | auto | ...etc | | ...etc | ... etc|
+
+
+The question is, what do you do, and how long does it take you to do it?
+
+I am being honest here, I wrote out this explaination basically in the order in which I was introduced to the information and how I discovered it. *(Oh it's easy if it's all the same format even if it's weird, oh there are 2-ish different formatted files)*
+
+the meeting of this task ended at 11:00AM. I saw this copy paste manual etl project and I simply didn't want to do it. So I outlined my task by identifying the elements of the table, column name ranges, value ranges, stacked / pivoted column ranges, etc... for an R script to extract that data. by passing the ranges of that content to an argument `make_clean_table(left_columns=""B4:E4"", header_dims=c(..etc))` and functions that extract that convert that excel range into the correct position in the table to extract that element. Then the data was transformed to create a tidy long table.
+
+the function gets passed once per notebook extracting the data from each worksheet, building a single table with the columns for the workbook industry, the category in the tab, partner, line of business, spend, impressions, etc...
+
+IMO; ideally (if I *have* to check their data in excel that is), I'd like the partner to redo their report so that I received a workbook with the underlying data in a traditionally tabular form and their reporting page to use power query and table references and not cell ranges and formula.",12,1770959682.0
+New Study Finds AI May Be Leading to “Workload Creep” in Tech,,398,1770825900.0
+Meta ds - interview,"I just read on blind that meta is squeezing its ds team and plans to automate it completely in a year. Can anyone, working with meta confirm if true? I have an upcoming interview for product analytics position and I am wondering if I should take it if it is a hire for fire positon?",62,1770858446.0
+Rescaling logistic regression predictions for under-sampled data?,"I'm building a predictive model for a large dataset with a binary 0/1 outcome that is heavily imbalanced.
+
+I'm under-sampling records from the majority outcome class (the 0s) in order to fit the data into my computer's memory prior to fitting a logistic regression model.
+
+Because of the under-sampling, do I need to rescale the model's probability predictions when choosing the optimal threshold or is the scale arbitrary?",24,1770833118.0
+[Advice/Vent] How to coach an insular and combative science team,"My startup was acquired by a legacy enterprise. We were primarily acquired for our technical talent and some high growth ML products they see as a strategic threat. 
+
+Their ML team is entirely entry-level and struggling badly. They have very poor fundamentals around labeling training data, build systems without strong business cases, and ignore reasonable feedback from engineering partners regarding latency and safe deployment patterns. 
+
+I am staff level MLE and have been asked to up level this team. I’ve tried the following:
+
+\- Being inquisitive and asking them to explain design decisions 
+
+\- walking them through our systems and discussing the good/bad/ugly
+
+\- being vulnerable about past decisions that were suboptimal
+
+\- offering to provide feedback before design review with cross functional partners
+
+None of this has worked. I am mostly ignored. When I point out something obvious (e.g 12 second latency is unacceptable for live inference) they claim there is no time to fix it. They write dozens of pages of documents that do not have answers to simple questions (what ML algorithms are you using? What data do you need at inference time? What systems rely on your responses).  They then claim no one is knowledgeable enough to understand their approach. It seems like when something doesn’t go their way they just stonewall and gaslight.
+
+I personally have never dealt with this before. I’m curious if anyone has coached a team to unlearn these behaviors and heal cross functional relationships.
+
+My advice right now is to break apart the team and either help them find non-ML roles internally or let them go. ",76,1770793973.0
+AI isn’t making data science interviews easier.,"I sit in hiring loops for data science/analytics roles, and I see a lot of discussion lately about AI “making interviews obsolete” or “making prep pointless.” From the interviewer side, that’s not what’s happening.
+
+There’s a lot of posts about how you can easily generate a SQL query or even a full analysis plan using AI, but it only means we make interviews harder and more intentional, i.e. focusing more on how you think rather than whether you can come up with the correct/perfect answers.
+
+Some concrete shifts I’ve seen mainly include SQL interviews getting a lot of follow-ups, like assumptions about the data or how you’d explain query limitations to a PM/the rest of the team.
+
+For modeling questions, the focus is more on judgment. So don’t just practice answering which model you’d use, but also think about how to communicate constraints, failure modes, trade-offs, etc.
+
+Essentially, don’t just rely on AI to generate answers. You still have to do the explaining and thinking yourself, and that requires deeper practice.
+
+I’m curious though how data science/analytics candidates are experiencing this. Has anything changed with your interview experience in light of AI? Have you adapted your interview prep to accommodate this shift (if any)?",207,1770744186.0
+2026 State of Data Engineering Survey,Site includes the survey data in addition to the results so you can drill in.,7,1770748916.0
+An easy process to make sure your executive team understands the data,"A lot of teams struggle making reports digestible for executive teams. When we report data with all the complexity of the methods, limitations, confounds, and measurements of uncertainty, management tends to respond with a common refrain:
+
+**""Keep it simple. The executives can't wrap their minds around all of this.""**
+
+But there's a simple, two-step method you can use to make sure your data reports are always understood by the people in charge:
+
+1. Fire the executives
+2. Celebrate getting rid of the dead weight
+
+You'll find this makes every part of your work faster, better, and more enjoyable.",586,1770665333.0
+"[AMA] We’re dbt Labs, ask us anything!",,1,1770742180.0
+You can select points with a lasso now using matplotlib,"If you want to give it a spin, there's a marimo notebook demo right here:
+
+[https://koaning.github.io/wigglystuff/examples/chartselect/](https://koaning.github.io/wigglystuff/examples/chartselect/)",24,1770663858.0
+Memory exhaustion errors (crosspost from snowflake forum),,1,1770657029.0
+"Weekly Entering &amp; Transitioning - Thread 09 Feb, 2026 - 16 Feb, 2026"," 
+
+Welcome to this week's entering &amp; transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&amp;restrict_sr=1&amp;sort=new).",7,1770613297.0
+Retraining strategy with evolving classes + imbalanced labels?,"Hi all — I’m looking for advice on the best retraining strategy for a multi-class classifier in a setting where the label space can evolve. Right now I have about 6 labels, but I don’t know how many will show up over time, and some labels appear inconsistently or disappear for long stretches. My initial labeled dataset is \~6,000 rows and it’s extremely imbalanced: one class dominates and the smallest class has only a single example. New data keeps coming in, and my boss wants us to retrain using the model’s inferences plus the human corrections made afterward by someone with domain knowledge. I have concerns about retraining on inferences, but that's a different story.
+
+Given this setup, should retraining typically use all accumulated labeled data, a sliding window of recent data, or something like a recent window plus a replay buffer for rare but important classes? Would incremental/online learning (e.g., partial\_fit style updates or stream-learning libraries) help here, or is periodic full retraining generally safer with this kind of label churn and imbalance? I’d really appreciate any recommendations on a robust policy that won’t collapse into the dominant class, plus how you’d evaluate it (e.g., fixed “golden” test set vs rolling test, per-class metrics) when new labels can appear.",19,1770480382.0
+Finding myself disillusioned with the quality of discussion in this sub,"I see multiple highly-upvoted comments per day saying things like “LLMs aren’t AI,” demonstrating a complete misunderstanding of the technical definitions of these terms. Or worse, comments that say “this stuff isn’t AI, AI is like \*insert sci-fi reference\*.” And this is just comments on very high-level topics. If these views are not just being expressed, but are widely upvoted, I can’t help but think this sub is being infiltrated by laypeople without any background in this field and watering down the views of the knowledgeable DS community. I’m wondering if others are feeling this way.
+
+Edits to address some common replies:
+
+* I misspoke about ""the technical definition"" of AI. As others have pointed out, there is no single accepted definition for artificial intelligence.
+* It  is widely accepted in the field that machine learning is a subfield of artificial intelligence.
+   * In the 4th Edition of Russell and Norvig's Artificial Intelligence: A Modern Approach (one of the, if not the, most popular academic texts on the topic) states
+
+&gt;In the public eye, there is sometimes confusion between the terms “artificial intelligence” and “machine learning.” Machine learning is a subfield of AI that studies the ability to improve performance based on experience. Some AI systems use machine learning methods to achieve competence, but some do not.
+
+* My point isn't that everyone who visits this community should know this information. Newcomers and outsiders should be welcome. Comments such as ""LLMs aren’t AI"" indicate that people are confidently posting views that directly contradict widely accepted views within the field. If such easily refutable claims are being confidently shared and upvoted, that indicates to me that more nuanced conversations in this community may be driven by confident yet uninformed opinions. None of us are experts in everything, and, when reading about a topic I don't know much about, I have to trust that others in that conversation are informed. If this community is the blind leading the blind, it is completely worthless.",190,1770394296.0
+Is Gen AI the only way forward?,"I just had 3 shitty interviews back-to-back. Primarily because there was an insane mismatch between their requirements and my skillset.
+
+I am your standard Data Scientist (*Banking, FMCG and Supply Chain*), with analytics heavy experience along with some ML model development. A generalist, one might say. 
+
+I am looking for new jobs but all I get calls are for Gen AI. But their JD mentions other stuff - Relational DBs, Cloud, Standard ML toolkit...you get it. So, I had assumed GenAI would not be the primary requirement, but something like good-to-have.
+
+But upon facing the interview, it turns out, **these are GenAI developer roles** that require heavily technical and training of LLM models. Oh, these are all API calling companies, not R&amp;D.
+
+Clearly, I am not a good fit. But I am unable to get roles/calls in standard business facing data science roles. This kind of indicates the following things:
+
+1. Gen AI is wayyy too much in demand, inspite of all the AI Hype.
+2. The DS boom in last decade has an oversupply of generalists like me, thus standard roles are saturated.
+
+**I would like to know your opinions and definitely can use some advice.**
+
+**Note**: The experience is APAC-specific. I am aware, market in US/Europe is competitive in a whole different manner.",284,1770377129.0
+Fun matplotlib upgrade,,186,1770367567.0
+"This was posted by a guy who ""helps people get hired"", so take it with a grain of salt - ""Which companies hire the most first-time Data Analysts?""",,13,1770415038.0
+Data cleaning survival guide,"In the [first post](https://www.reddit.com/r/datascience/comments/1qsxuaa/why_is_data_cleaning_hard/), I defined data cleaning as **aligning data with reality**, not making it look neat. Here’s the 2nd post on best practices how to make data cleaning less painful and tedious.
+
+# Data cleaning is a loop
+
+Most real projects follow the same cycle:
+
+**Discovery → Investigation → Resolution**
+
+Example (e-commerce): you see random revenue spikes and a model that predicts “too well.” You inspect spike days, find duplicate orders, talk to the payment team, learn they retry events on timeouts, and ingestion sometimes records both. You then dedupe using an event ID (or keep latest status) and add a flag like collapsed\_from\_retries for traceability.
+
+It’s a loop because you rarely uncover all issues upfront.
+
+# When it becomes slow and painful
+
+* Late / incomplete discovery: you fix one issue, then hit another later, rerun everything, repeat.
+* Cross-team dependency: business and IT don’t prioritize “weird data” until you show impact.
+* Context loss: long cycles, team rotation, meetings, and you end up re-explaining the same story.
+
+# Best practices that actually help
+
+**1) Improve Discovery (find issues earlier)**
+
+Two common misconceptions:
+
+* exploration isn’t just describe() and null rates, it’s “does this behave like the real system?”
+* discovery isn’t only the data team’s job, you need business/system owners to validate what’s plausible
+
+A simple repeatable approach:
+
+* quick first pass (formats, samples, basic stats)
+* write a small list of **project-critical assumptions** (e.g., “1 row = 1 order”, “timestamps are UTC”)
+* test assumptions with targeted checks
+* validate fast with the people who own the system
+
+**2) Make Investigation manageable**
+
+Treat anomalies like product work:
+
+* prioritize by **impact vs cost** (with the people who will help you).
+* frame issues as outcomes, not complaints (“if we fix this, the churn model improves”)
+* track a small backlog: observation → hypothesis → owner → expected impact → effort
+
+**3) Resolution without destroying signals**
+
+* keep **raw data immutable** (cleaned data is an interpretation layer)
+* implement transformations **by issue** (e.g., resolve\_gateway\_retries()), not generic “cleaning steps”, not by column.
+* preserve uncertainty with flags (was\_imputed, rejection reasons, dedupe indicators)
+
+**Bonus**: documentation is leverage (especially with AI tools)
+
+Don’t just document code. Document **assumptions and decisions** (“negative amounts are refunds, not errors”). Keep a short living “cleaning report” so the loop gets cheaper over time.",14,1770389151.0
+easy_sm - A Unix-style CLI for AWS SageMaker that lets you prototype locally before deploying,"I built [`easy_sm`](https://prteek.github.io/easy_sm/) to solve a pain point with AWS SageMaker: the slow feedback loop between local development and cloud deployment.
+
+**What it does:**
+
+Train, process, and deploy ML models locally in Docker containers that mimic SageMaker's environment, then deploy the same code to actual SageMaker with minimal config changes. It also manages endpoints and training jobs with composable, pipable commands following Unix philosophy.
+
+**Why it's useful:**
+
+Test your entire ML workflow locally before spending money on cloud resources. Commands are designed to be chained together, so you can automate common workflows like ""get latest training job → extract model → deploy endpoint"" in a single line.
+
+It's experimental (APIs may change), requires Python 3.13+, and borrows heavily from [Sagify](https://github.com/Kenza-AI/sagify). MIT licensed.
+
+Docs: [https://prteek.github.io/easy\_sm/](https://prteek.github.io/easy_sm/)  
+GitHub: [https://github.com/prteek/easy\_sm](https://github.com/prteek/easy_sm)  
+PyPI: [https://pypi.org/project/easy-sm/](https://pypi.org/project/easy-sm/)
+
+Would love feedback, especially if you've wrestled with SageMaker workflows before.",3,1770399186.0
+Traditional ML vs Experimentation Data Scientist,"I’m a Senior Data Scientist (5+ years) currently working with traditional ML (forecasting, fraud, pricing) at a large, stable tech company.
+
+I have the option to move to a smaller / startup-like environment focused on causal inference, experimentation (A/B testing, uplift), and Media Mix Modeling (MMM).
+
+I’d really like to hear opinions from people who have experience in either (or both) paths:
+
+	•	Traditional ML (predictive models, production systems)
+
+	•	Causal inference / experimentation / MMM
+
+Specifically, I’m curious about your perspective on:
+
+	1.	Future outlook:
+
+Which path do you think will be more valuable in 5–10 years? Is traditional ML becoming commoditized compared to causal/decision-focused roles?
+
+	2.	Financial return:
+
+In your experience (especially in the US / Europe / remote roles), which path tends to have higher compensation ceilings at senior/staff levels?
+
+	3.	Stress vs reward:
+
+How do these paths compare in day-to-day stress?
+
+(firefighting, on-call, production issues vs ambiguity, stakeholder pressure, politics)
+
+	4.	Impact and influence:
+
+Which roles give you more influence on business decisions and strategy over time?
+
+I’m not early career anymore, so I’m thinking less about “what’s hot right now” and more about long-term leverage, sustainability, and meaningful impact.
+
+Any honest takes, war stories, or regrets are very welcome.",75,1770333508.0
+Has anyone experienced a hands-on Python coding interview focused on data analysis and model training?,"I have a Python coding round coming up where I will need to analyze data, train a model, and evaluate it. I do this for work, so I am confident I can put together a simple model in 60 minutes, but I am not sure how they plan to test Python specifically. Any tips on how to prep for this would be appreciated.",62,1770334269.0
+"Thinking About Going into Consulting? McKinsey and BCG Interviews Now Test AI Skills, Too",,39,1770268237.0
+"Production patterns for RAG chatbots: asyncio.gather(), BackgroundTasks, and more",,9,1770259970.0
+Writing good evals is brutally hard - so I built an AI to make it easier,"I spent years on Apple's Photos ML team teaching models incredibly subjective things - like which photos are ""meaningful"" or ""aesthetic"". It was humbling. Even with careful process, getting consistent evaluation criteria was brutally hard.
+
+Now I build an eval tool called [Kiln](https://github.com/kiln-ai/kiln), and I see others hitting the exact same wall: people can't seem to write great evals. They miss edge cases. They write conflicting requirements. They fail to describe boundary cases clearly. Even when they follow the right process - golden datasets, comparing judge prompts - they struggle to write prompts that LLMs can consistently judge.
+
+So I built an AI copilot that helps you build evals and synthetic datasets. The result: **5x faster development time and 4x lower judge error rates**.
+
+**TL;DR:** An AI-guided refinement loop that generates tough edge cases, has you compare your judgment to the AI judge, and refines the eval when you disagree. You just rate examples and tell it why it's wrong. Completely free.
+
+# How It Works: AI-Guided Refinement
+
+The core idea is simple: the AI generates synthetic examples targeting your eval's weak spots. You rate them, tell it why it's wrong when it's wrong, and iterate until aligned.
+
+1. **Review before you build** \- The AI analyzes your eval goals and task definition before you spend hours labeling. Are there conflicting requirements? Missing details? What does that vague phrase actually mean? It asks clarifying questions upfront.
+2. **Generate tough edge cases** \- It creates synthetic examples that intentionally probe the boundaries - the cases where your eval criteria are most likely to be unclear or conflicting.
+3. **Compare your judgment to the judge** \- You see the examples, rate them yourself, and see how the AI judge rated them. When you disagree, you tell it why in plain English. That feedback gets incorporated into the next iteration.
+4. **Iterate until aligned** \- The loop keeps surfacing cases where you and the judge might disagree, refining the prompts and few-shot examples until the judge matches your intent. If your eval is already solid, you're done in minutes. If it's underspecified, you'll know exactly where.
+
+By the end, you have an eval dataset, a training dataset, and a synthetic data generation system you can reuse.
+
+# Results
+
+I thought I was decent at writing evals (I build an open-source eval framework). But the evals I create with this system are noticeably better.
+
+For **technical evals**: it breaks down every edge case, creates clear rule hierarchies, and eliminates conflicting guidance.
+
+For **subjective evals**: it finds more precise, judgeable language for vague concepts. I said ""no bad jokes"" and it created categories like ""groaner"" and ""cringe"" - specific enough for an LLM to actually judge consistently. Then it builds few-shot examples demonstrating the boundaries.
+
+# Try It
+
+Completely free and open source. Takes a few minutes to get started:
+
+* [GitHub (4.6k stars)](https://github.com/kiln-ai/kiln)
+* [Docs with Demo](https://docs.kiln.tech/docs/evals-and-specs/specifications)
+
+What's the hardest eval you've tried to write? I'm curious what edge cases trip people up - happy to answer questions!",0,1770328758.0
+Why is backward elimination looked down upon yet my team uses it and the model generates millions?,"I’ve been reading Frank Harrell’s critiques of backward elimination, and his arguments make a lot of sense to me.
+
+That said, if the method is really that problematic, why does it still seem to work reasonably well in practice? My team uses backward elimination regularly for variable selection, and when I pushed back on it, the main justification I got was basically “we only want statistically significant variables.”
+
+Am I missing something here? When, if ever, is backward elimination actually defensible?",119,1770164230.0
+Destroy my A/B Test Visualization (Part 2) [D],,1,1770176782.0
+"U.S. Tech Jobs Could See Growth in Q1 2026, Toptal Data Suggests",,153,1770050122.0
+"[Project] PerpetualBooster v1.1.2: GBM without hyperparameter tuning, now 2x faster with ONNX/XGBoost support","Hi all,
+
+We just released v1.1.2 of PerpetualBooster. For those who haven't seen it, it's a gradient boosting machine (GBM) written in Rust that eliminates the need for hyperparameter optimization by using a generalization algorithm controlled by a single ""budget"" parameter.
+
+This update focuses on performance, stability, and ecosystem integration.
+
+Key Technical Updates:
+- Performance: up to 2x faster training.
+- Ecosystem: Full R release, ONNX support, and native ""Save as XGBoost"" for interoperability.
+- Python Support: Added Python 3.14, dropped 3.9.
+- Data Handling: Zero-copy Polars support (no memory overhead).
+- API Stability: v1.0.0 is now the baseline, with guaranteed backward compatibility for all 1.x.x releases (compatible back to v0.10.0).
+
+Benchmarking against LightGBM + Optuna typically shows a 100x wall-time speedup to reach the same accuracy since it hits the result in a single run.
+
+GitHub: https://github.com/perpetual-ml/perpetual
+
+Would love to hear any feedback or answer questions about the algorithm!
+",76,1770026913.0
+"Weekly Entering &amp; Transitioning - Thread 02 Feb, 2026 - 09 Feb, 2026"," 
+
+Welcome to this week's entering &amp; transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&amp;restrict_sr=1&amp;sort=new).",7,1770008498.0
+[Discussion] How many years out are we from this?,,0,1770049646.0
+"Am I drifting away from Data Science, or building useful foundations? (2 YOE working in a startup, no coding)","I’m looking for some career perspective and would really appreciate advice from people working in or around data science. 
+
+I’m currently not sure where exactly is my career heading and want to start a business eventually in which I can use my data science skills as a tool, not forcefully but purposefully. 
+
+Also my current job is giving me good experience of being in a startup environment where I’m able to learning to set up a manufacturing facility from scratch and able to first hand see business decisions and strategies. I also have some freedom to implement some of my ideas to improve or set new systems in the company and see it work eg. using m365 tools like sharepoint power automate power apps etc to create portals, apps and automation flows which collect data and I present that in meetings. But this involves no coding at all and very little implementation of what I learnt in school. 
+
+Right now I’m struggling with a few questions:
+
+1)Am I moving away from a real data science career, or building underrated foundations?
+
+2)What does an actual data science role look like day-to-day in practice?
+
+3)Is this kind of startup + tooling experience valuable, or will it hurt me later?
+
+4)If my end goal is entrepreneurship + data, what skills should I be prioritizing now?
+
+5)At what point should I consider switching roles or companies?
+
+This is my first job and I’ve been here for 2 years. I’m not sure what exactly to expect from an actual DS role and currently I’m not sure if Im going in the right direction to achieve my end goal of starting a company of my own before 30s.",41,1769912388.0
+My thoughts on my recent interview experiences in tech,"Hi folks,
+
+You might remember me from some of my previous posts in this subreddit about how to pass product analytics interviews in tech.
+
+Well, it turns out I needed to take my own advice because I was laid off last year. I recently started interviewing and wanted to share my experience in case it’s helpful. I also share what I learned about salary and total compensation.
+
+Note that this post is mostly about my experience trying to pass interviews, not about getting interviews.
+
+# Context
+
+* I’m a data scientist focused on product analytics in tech, targeting staff and lead level roles. This post won’t be very relevant to you if you’re more focused on machine learning, data engineering, or research
+* I started applying on January 1st
+* In the last two weeks, I had:
+   * 6 recruiter calls
+   * 4 tech screens
+   * 2 hiring manager calls
+
+Companies so far are a mix of MAANG, other large tech companies, and mid to late stage startups.
+
+# Pipeline so far:
+
+* 6 recruiter screens
+* 5 moved me forward
+* 4 tech screens, two hiring manager calls (1 hiring manager did not move me forward)
+* I passed 2 tech screens, waiting to hear back from the other 2
+* Right now I have two final rounds coming up. One with a MAANG and one with a startup.
+
+# Recruiter Calls
+
+The recruiter calls were all pretty similar. They asked me:
+
+* About my background and experience
+* One behavioral question (influencing roadmap, leading an AB test, etc.)
+* What I’m looking for next
+* Compensation expectations
+* Work eligibility and remote or relocation preferences
+* My timeline, where I am in the process with other companies
+* They told me more about the company, role, and what the process looks like
+
+**Here’s a tip about compensation:** I did my research so when they asked my compensation expectations, I told them a number that I thought would be on the high end of their band. But here's the tip: After sharing my number, I asked: “Is that in your range?”
+
+Once they replied, I followed with: “What is the range, if you don’t mind me asking?”
+
+2 out of 6 recruiters actually shared what typical offers look like!
+
+A MAAANG company told me:
+
+* Staff/Lead: 230k base, 390k total comp, 40k signing bonus
+* Senior: 195k base, 280k total comp, 20k signing bonus
+
+A late stage startup told me: 
+
+* Staff/Lead: 235k base, 435k total comp
+* Senior: 200k base, 315k total comp
+* (I don’t know how they’re valuing their equity to come up with total comp)
+
+# Tech Screens
+
+I’ve done 4 tech screens so far. All were 45 to 60 minutes.
+
+**SQL**
+
+All four tested SQL. I used SQL daily at work, but I was rusty from not working for a while. I used [Stratascratch ](https://www.stratascratch.com/?via=productanalyst)to brush up. I did 5 questions per day for 10 days: 1 easy, 3 medium, 1 hard.
+
+My rule of thumb for SQL is:
+
+* Easy: 100% in under 3 minutes
+* Medium: 100% in under 4 minutes
+* Hard: \~80% in under 7 minutes
+
+If you can do this, you can pass almost any SQL tech screen for product analytics roles.
+
+**Case questions**
+
+3 out of 4 tech screens had some type of case product question.
+
+* Two were follow ups to the SQL. I was asked to interpret the results, explain what is happening, hypothesize why, where I would dig deeper, etc.
+* One asked a standalone case: Is feature X better than feature Y? I had to define what “better” means, propose metrics, outline an AB test
+* One showed me some statistical output and asked me to interpret it, what other data I would want to see, and recommend next steps. The output contained a bunch of descriptive data, a funnel analysis, and p-values
+
+If you struggle with product sense, analytics case questions, and/or AB testing, there’s a lot of resources out there. Here’s what I used:
+
+* [Here's a free framework and case study](https://medium.com/datainterview/principles-and-frameworks-of-product-metrics-youtube-case-study-ff63257a82d3)
+* [Another framework guide](https://medium.com/data-science/the-ultimate-guide-to-cracking-business-case-interviews-for-data-scientists-part-1-cb768c37edf4)
+* Watch mock interviews on Youtube
+* If you’re willing to spend some money, [Ace the Data Science Interview ](https://amzn.to/4a9kzTE)has a few good chapters with common frameworks, and several practice cases with answers
+* [Trustworthy Online Controlled Experiments](https://amzn.to/4qS2O2p) is the gold standard for AB testing
+
+**Python**
+
+Only one tech screen so far had a Python component, but another tech screen that I’m waiting to take has a Python component too. I don’t use Python much in my day to day work. I do my data wrangling in SQL and use Python just for statistical tests. And even when I did use Python, I’d lean on AI, so I’m weak on this part. Again, I used [Stratascratch ](https://www.stratascratch.com/?via=productanalyst)to prep. I usually do 5-10 questions a day. But I focused too much on manipulating data with Pandas.
+
+The one Python tech screen I had tested on:
+
+* Functions
+* Loops
+* List comprehension
+
+I can’t do these from memory so I did not do well in the interview.
+
+# Hiring Manager Calls
+
+I had two of these. Some companies stick this step in between the recruiter screen and tech screen. 
+
+I was asked about:
+
+* Specific examples of influencing the roadmap
+* Working with, and influencing leadership
+* Most technical project I’ve worked on
+* One case question about measuring the success of a feature
+* What I’m looking for next
+
+# Where I am now
+
+* Two final rounds scheduled in the next 2-3 weeks
+* Waiting to hear back from two tech screens
+
+# Final thoughts
+
+It feels like the current job market is much harder than when I was looking \~4 years ago. It’s harder to get interviews, and the tech screens are harder. When I was looking 4 years ago, I must have done 8 or 10 tech screens and they were purely SQL. Now, the tech screens might have a Python component and case questions.
+
+The pay bands also seem lower or flat compared to 4 years ago. The Senior total comp at one MAANG is lower than what I was offered in 2022 as a Senior, and the Staff/Lead total comp is lower than what I was making as a Senior in big tech. 
+
+I hope this was helpful. I plan to do another update after I do a few final loops. If you want more information about how to pass product analytics interviews at tech companies, check out my previous post: [How to pass the Product Analytics interview at tech companies](https://futureproductanalyst.substack.com/p/how-to-pass-the-product-analytics)",2,1769962171.0
+What separates data scientists who earn a good living (100k-200k) from those who earn 300k+ at FAANG?,Is it just stock options and vesting? Or is it just FAANG is a lot of work. Why do some data scientists deserve that much? I work at a Fortune 500 and the ceiling for IC data scientists is around $200k unless you go into management of course. But how and why do people make 500k at Google without going into management? Obviously I’m talking about 1% or less of data scientists but still. I’m less than a year into my full time data scientist job and figuring out my goals and long term plans. ,554,1769836529.0
+Brainstorming around the visualization of customer segment data,,1,1769952910.0
+Why is data cleaning hard?,"In almost all polls, data cleaning is always at the top of data scientists’ pain points.
+
+Recently, I tried to sit down and structure my thought about it from first principles.
+
+It help me realized what actually is data cleaning, why it is often necessary and why it feels hard.
+
+\- data cleaning is not about make data looks cleaner, it is fixing data to be closer to reality.
+
+\- data cleaning is often necessary in data science when we work on new use cases, or simply because the data pipeline fail at some point.
+
+\- data cleaning is hard because it often requires knowledge from other teams: business knowledge from operational team and system knowledge from IT team. This make it slow and painful particularly when those teams are not ready to support data science.
+
+This is a first article on the topic, I will try to do other articles on best prectices to make the process better and maybe a case study. Hopefully it could help our community, mostly junior ppl.
+
+And you, how are your experience and thoughts on this topic?",2,1769950805.0
+Managers what's your LLM strategy?,"I'm a data science manager with a small team, so I've been interested in figuring out how to use more LLM magic to get my team some time back. 
+
+Wondering what some common strategies are? 
+
+The areas I've found challenges in are 
+
+* documentation: we don't have enough detailed documentation readily available to plug in, so it's like a cold start problem. 
+
+* validation: LLMs are so eager to spit out lines of code, so it writes 100 lines of code for the 20 lines of code it needed and reviewing it can be almost more effort than writing it yourself. 
+
+* tools: either we give it something too generic and have to write a ton of documentation / best practice or we spend a ton of time structuring the tools to the point we lack any flexibility. 
+
+
+
+
+
+
+",33,1769822643.0
+"While US Tech Hiring Slows, Countries Like Finland Are Attracting AI Talent",,175,1769747513.0
+From Individual Contributor to Team Lead — what actually changes in how you create value?,"I recently got promoted from individual contributor to data science team lead, and honestly I’m still trying to recalibrate how I should work and think.
+
+As an IC, value creation was pretty straightforward: pick a problem, solve it well, ship something useful. If I did my part right, the value was there.
+
+Now as a team lead, the bottleneck feels very different. It’s much more about judgment than execution:
+
+* Is this problem even worth solving?
+* Does it matter for the business or the system as a whole?
+* Is it worth spending our limited time and people on it instead of something else?
+* How do I get results *through* other people and through the organization, rather than by doing everything myself?
+
+I find that being “technically right” is often not the hard part anymore. The harder part is deciding *what* to be right about, and *where* to apply effort.
+
+For those of you who’ve made a similar transition:
+
+* How did you train your sense of value judgment?
+* How do you decide what *not* to work on?
+* What helped you move from “doing good work yourself” to “creating leverage through others”?
+* Any mental models, habits, or mistakes-you-learned-from that were particularly helpful?
+
+Would love to hear how people here think about this shift. I suspect this is one of those transitions that looks simple from the outside but is actually pretty deep.",53,1769741701.0
+Just had a job interview and was told that no-one uses Airflow in 2026,So basically the title. I didn't react to the comment because I just was extremely surprised by it. What is your experience? How true is the statement?,104,1769710000.0
+Google Maps query for whole state,"I live in North Carolina, US and in my state there is a grocery chain called Food Lion. Anecdotally I have observed that where there is a Food Lion there is a Chinese restaurant in the same shopping center. 
+
+Is there a way to query Google Maps for Food Lion and Chinese restaurants in the state of North Carolina and get the latitude and longitude for each location so I can calculate all the distances?",45,1769650710.0
+How long did it take you to get comfortable with statistics?,"how long did it take from your first undergrad class to when you felt comfortable with understanding statistics? (Whatever that means for you)
+
+When did you get the feeling like you understood the methodologies and papers needed for your level?",72,1769529732.0
+What do you guys do during a gridsearch,"So I'm building some models and I'm having to do some gridsearch to fine tune my decision trees. They take about 50 mins for my computer to run. 
+
+I'm just curious what everyone does while these long processes are running. Getting coffee and a conversation is only 10mins. 
+
+Thanks ",60,1769460577.0
+"Weekly Entering &amp; Transitioning - Thread 26 Jan, 2026 - 02 Feb, 2026"," 
+
+Welcome to this week's entering &amp; transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&amp;restrict_sr=1&amp;sort=new).",14,1769403688.0
